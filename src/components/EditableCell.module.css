@@ -1,0 +1,16 @@
+.input {
+  width: 100%;
+  padding: 4px 7px;
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-family: var(--font);
+  background: var(--input-bg);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.currency {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,38 @@
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.editBtn,
+.saveBtn,
+.cancelBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  line-height: 20px;
+  white-space: nowrap;
+  transition: filter 0.1s, transform 0.1s;
+}
+
+.editBtn {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid var(--border);
+}
+
+.saveBtn {
+  background: var(--primary);
+  color: #fff;
+}
+
+.cancelBtn {
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
