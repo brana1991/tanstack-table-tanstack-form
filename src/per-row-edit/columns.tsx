@@ -1,8 +1,8 @@
 import { createColumnHelper } from '@tanstack/react-table'
-import type { Employee } from '../types'
-import { DEPARTMENTS, STATUSES } from '../lib/data'
-import { EditableCell } from '../components/EditableCell'
-import { ActionsCell } from '../components/ActionsCell'
+import type { Employee } from './types'
+import { DEPARTMENTS, STATUSES } from './data'
+import { EditableCell } from './components/EditableCell'
+import { ActionsCell } from './components/ActionsCell'
 
 const col = createColumnHelper<Employee>()
 

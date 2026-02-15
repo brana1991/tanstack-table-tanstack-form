@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react'
-import type { Employee, ChangeLogEntry } from '../types'
-import { getChangedFields } from '../lib/data'
+import type { Employee, ChangeLogEntry } from './types'
+import { getChangedFields } from './data'
 
 /**
  * useEditableTable

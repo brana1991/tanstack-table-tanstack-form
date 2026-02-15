@@ -1,5 +1,3 @@
-import type { RowData } from '@tanstack/react-table'
-
 // ── Domain types ────────────────────────────────────────────────────────
 
 export type Employee = {
@@ -36,26 +34,6 @@ export interface TableMeta {
   cancelRow: (id: string) => void
   saveRow: (id: string) => void
   updateDraft: (id: string, columnId: string, value: unknown) => void
-}
-
-// ── Extend TanStack Table types ─────────────────────────────────────────
-
-declare module '@tanstack/react-table' {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  interface TableMeta<TData extends RowData> {
-    editingRows: Record<string, boolean>
-    editRow: (id: string) => void
-    cancelRow: (id: string) => void
-    saveRow: (id: string) => void
-    updateDraft: (id: string, columnId: string, value: unknown) => void
-  }
-
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  interface ColumnMeta<TData extends RowData, TValue> {
-    type: ColumnType
-    options?: string[]
-    editable?: boolean
-  }
 }
 
 // ── Change log entry ────────────────────────────────────────────────────
