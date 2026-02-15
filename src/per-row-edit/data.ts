@@ -1,4 +1,4 @@
-import type { Employee, EmployeeStatus } from '../types'
+import type { Employee, EmployeeStatus } from './types'
 
 // ── Constants ───────────────────────────────────────────────────────────
 

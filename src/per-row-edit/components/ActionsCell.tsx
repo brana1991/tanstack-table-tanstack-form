@@ -1,9 +1,9 @@
 import type { CellContext } from '@tanstack/react-table'
-import type { Employee } from '../types'
+import type { Employee, TableMeta } from '../types'
 import styles from './ActionsCell.module.css'
 
 export function ActionsCell({ row, table }: CellContext<Employee, unknown>) {
-  const meta = table.options.meta!
+  const meta = table.options.meta as TableMeta
   const isEditing = !!meta.editingRows[row.original.id]
 
   if (isEditing) {

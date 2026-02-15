@@ -43,3 +43,24 @@ export interface ChangeLogEntry {
   changes: Record<string, unknown>
   timestamp: string
 }
+
+// ── TanStack Table module augmentation ──────────────────────────────────
+
+import type { RowData } from '@tanstack/react-table'
+
+declare module '@tanstack/react-table' {
+  interface TableMeta<TData extends RowData> {
+    editingRows?: Record<string, boolean>
+    editRow?: (id: string) => void
+    cancelRow?: (id: string) => void
+    saveRow?: (id: string) => void
+    updateDraft?: (id: string, columnId: string, value: unknown) => void
+  }
+
+  interface ColumnMeta<TData extends RowData, TValue> {
+    type?: ColumnType | 'percent' | 'priority' | 'currency' | 'lock'
+    options?: string[]
+    editable?: boolean
+    align?: 'left' | 'center' | 'right'
+  }
+}

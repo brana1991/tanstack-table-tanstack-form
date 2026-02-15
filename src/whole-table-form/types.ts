@@ -26,11 +26,24 @@ export type BudgetFormState = {
 
 export interface WholeTableMeta {
   isEditing: boolean
-  updateField: (rowId: string, field: keyof BudgetRow, value: unknown) => void
+  updateField: (rowId: string, field: string, value: unknown) => void
   errors: FormErrors
 }
 
 export type FormErrors = {
   allocationSum?: string
   fields: Record<string, string>
+}
+
+// ── TanStack Table module augmentation ──────────────────────────────────
+// Note: Main augmentation is in per-row-edit/types.ts
+
+import type { RowData } from '@tanstack/react-table'
+
+declare module '@tanstack/react-table' {
+  interface TableMeta<TData extends RowData> {
+    isEditing?: boolean
+    updateField?: (rowId: string, field: string, value: unknown) => void
+    errors?: FormErrors
+  }
 }

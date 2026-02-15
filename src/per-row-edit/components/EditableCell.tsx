@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import type { CellContext } from '@tanstack/react-table'
-import type { Employee } from '../types'
+import type { Employee, TableMeta } from '../types'
 import { StatusBadge } from './StatusBadge'
 import styles from './EditableCell.module.css'
 
@@ -20,7 +20,7 @@ import styles from './EditableCell.module.css'
 export function EditableCell({ getValue, row, column, table }: CellContext<Employee, unknown>) {
   const initialValue = getValue()
   const meta = column.columnDef.meta
-  const tableMeta = table.options.meta!
+  const tableMeta = table.options.meta as TableMeta
   const isEditing = !!tableMeta.editingRows[row.original.id]
   const editable = meta?.editable !== false
 

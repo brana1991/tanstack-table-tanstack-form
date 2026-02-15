@@ -101,7 +101,7 @@ export function useWholeTableForm() {
   }, [formData, snapshot, hasErrors])
 
   // ── Update a single field (with cross-row side effects) ─────────────
-  const updateField = useCallback((rowId: string, field: keyof BudgetRow, value: unknown) => {
+  const updateField = useCallback((rowId: string, field: string, value: unknown) => {
     setFormData(prev => {
       // CROSS-ROW EFFECT: allocation change → rebalance others
       if (field === 'allocation') {
